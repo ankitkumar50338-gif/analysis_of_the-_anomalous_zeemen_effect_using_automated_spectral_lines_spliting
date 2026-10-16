@@ -1,10 +1,10 @@
 ## Introduction
 
 
-<b>Discipline | <b>Fill your discipline name here
+<b>Discipline | <b>Ankit kumar Gautam
 :--|:--|
-<b> Lab | <b> Fill your lab name here
-<b> Experiment|     <b> Fill your experiment name and number here
+<b> Lab | <b>virtual physics lab
+<b> Experiment|     <b>Analysis of the anomalous Zeeman Effect using automated spectral lines
 
 ### About the Experiment 
 
@@ -12,9 +12,9 @@ Fill a brief description of this experiment here
 
 <b>Name of Developer | <b> Fill the name of experiment owner here 
 :--|:--|
-<b> Institute | <b>  
-<b> Email id|     <b>  
-<b> Department |  
+<b> Institute | <b>  Rajkiya Engineering college banda
+<b> Email id|     <b> Ankitkumar50338@gmail.com 
+<b> Department |  <b> Information Technology
 
 ### Contributors List
 
