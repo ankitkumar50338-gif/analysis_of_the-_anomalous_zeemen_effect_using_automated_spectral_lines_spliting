@@ -2,38 +2,72 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "What physical property of the electron causes the Anomalous Zeeman Effect as opposed to the Normal Zeeman Effect?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Electron orbital mass variation",
+        "b": "Non-zero total electron spin (S ≠ 0) and spin-orbit coupling",
+        "c": "Nuclear quadrupole moment",
+        "d": "Thermal Doppler broadening in the lamp"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Orbital mass variation does not create anomalous Landé g-factors.",
+        "b": "Correct! When total spin S ≠ 0, the spin gyromagnetic ratio (g_s ≈ 2) causes different levels to have different Landé g-factors.",
+        "c": "Nuclear quadrupole effects relate to hyperfine structure, not the Zeeman effect.",
+        "d": "Doppler broadening widens lines rather than splitting them into anomalous multiplets."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which optical instrument is placed between the polarizer and detector in a Zeeman setup to resolve sub-picometer spectral line splitting?",
+      "answers": {
+        "a": "Convex magnifying glass",
+        "b": "Fabry-Pérot Etalon",
+        "c": "Simple plane mirror",
+        "d": "Fresnel biprism"
+      },
+      "explanations": {
+        "a": "A simple magnifying glass has no spectral dispersion or interferometric resolving power.",
+        "b": "Correct! A Fabry-Pérot Etalon provides very high resolving power needed to separate closely spaced Zeeman components.",
+        "c": "A plane mirror only reflects light without resolving wavelengths.",
+        "d": "A Fresnel biprism is used for monochromatic two-beam spatial interference, not high-resolution spectroscopy."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What are the electric dipole selection rules for the magnetic quantum number M_J in the Zeeman effect?",
+      "answers": {
+        "a": "ΔM_J = 0, ±1",
+        "b": "ΔM_J = ±2 only",
+        "c": "ΔM_J = 0 only",
+        "d": "ΔM_J can take any integer value"
+      },
+      "explanations": {
+        "a": "Correct! Electric dipole transitions allow ΔM_J = 0 (π) and ΔM_J = ±1 (σ±).",
+        "b": "ΔM_J = ±2 corresponds to electric quadrupole transitions, which are forbidden in standard dipole emission.",
+        "c": "ΔM_J = ±1 transitions are also allowed.",
+        "d": "Angular momentum conservation restricts dipole transitions to |ΔM_J| ≤ 1."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "Which transition exhibits the Normal Zeeman triplet (3 lines) because S = 0?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Sodium D1 (²P₁/₂ → ²S₁/₂)",
+        "b": "Sodium D2 (²P₃/₂ → ²S₁/₂)",
+        "c": "Cadmium Red (¹D₂ → ¹P₁)",
+        "d": "Mercury Green (³S₁ → ³P₂)"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Sodium D1 has S = 1/2 and splits into 4 lines.",
+        "b": "Sodium D2 has S = 1/2 and splits into 6 lines.",
+        "c": "Correct! Singlet states have S = 0 so g_J = 1 for both levels, producing a Normal Zeeman triplet.",
+        "d": "Mercury 546.1 nm is a triplet transition (S = 1) producing 9 lines."
       },
       "correctAnswer": "c",
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
     }
   ]
 }

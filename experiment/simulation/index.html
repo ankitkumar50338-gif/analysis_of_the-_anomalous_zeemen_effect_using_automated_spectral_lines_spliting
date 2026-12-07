@@ -1,13 +1,321 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Add CSS at the head of HTML file -->
-    <link rel="stylesheet" href="./css/main.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis of Anomalous Zeeman Effect using Automated Spectra Lines — Virtual Physics Lab</title>
+  <link rel="stylesheet" href="./css/main.css" />
 </head>
 <body>
-		<!-- Your code goes here-->
+  <div id="app-shell" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <span class="lab-badge">VIRTUAL PHYSICS LAB</span>
+        <h1>Analysis of Anomalous Zeeman Effect using Automated Spectra Lines</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-guide" class="chip-btn" title="Lab Procedure & Guide">Procedure</button>
+        <button id="btn-darkroom" class="chip-btn active" title="Toggle Darkroom Lighting">Darkroom: ON</button>
+        <button id="btn-fieldlines" class="chip-btn active" title="Toggle 3D Magnetic Field Lines">B-Field Lines: ON</button>
+      </div>
+    </header>
 
-	<!-- Add JS at the bottom of HTML file --> 
-        <script src="./js/main.js"></script>
+    <!-- Main Split Workspace -->
+    <main class="workspace no-print">
+      <!-- Left: 3D Lab Room Viewport -->
+      <section class="viewport-pane">
+        <div id="lab3d-container" class="lab3d-container"></div>
+
+        <!-- 3D Camera Preset Bar -->
+        <div class="camera-bar">
+          <button class="cam-btn active" data-preset="overview">Lab Room</button>
+          <button class="cam-btn" data-preset="magnet">Electromagnet &amp; Lamp</button>
+          <button class="cam-btn" data-preset="optics">Polarizer &amp; Etalon</button>
+          <button class="cam-btn" data-preset="screen">3D Monitor</button>
+        </div>
+
+        <!-- Hover Apparatus Tooltip -->
+        <div id="lab-tooltip" class="lab-tooltip hidden">
+          <strong id="tooltip-title"></strong>
+          <p id="tooltip-desc"></p>
+        </div>
+
+        <div class="viewport-hint">
+          Drag to orbit · Scroll to zoom · Click any 3D equipment to inspect
+        </div>
+      </section>
+
+      <!-- Right: Apparatus Controls + Digital Screen + Multiple Results -->
+      <aside class="control-pane">
+        <!-- Apparatus Control Card -->
+        <div class="card controls-card">
+          <div class="card-header">
+            <h2>Apparatus Controls</h2>
+            <label class="switch-label">
+              <input type="checkbox" id="chk-lamp" checked />
+              <span class="switch-pill">Lamp ON</span>
+            </label>
+          </div>
+
+          <div class="control-grid">
+            <div class="control-row full">
+              <label for="sel-source">Spectral Discharge Lamp</label>
+              <select id="sel-source">
+                <option value="Na_D1">Sodium D₁ (589.6 nm) — ²P₁/₂ → ²S₁/₂ (4 lines)</option>
+                <option value="Na_D2">Sodium D₂ (589.0 nm) — ²P₃/₂ → ²S₁/₂ (6 lines)</option>
+                <option value="Hg_546">Mercury Green (546.1 nm) — ³S₁ → ³P₂ (9 lines)</option>
+                <option value="Cd_644">Cadmium Red (643.8 nm) — ¹D₂ → ¹P₁ (Normal, 3 lines)</option>
+              </select>
+            </div>
+
+            <div class="control-row full">
+              <div class="slider-header">
+                <label for="rng-current">Electromagnet Current (I)</label>
+                <span class="mono-val"><strong id="val-current">2.50 A</strong> · B = <strong id="val-bfield">0.600 T</strong></span>
+              </div>
+              <input type="range" id="rng-current" min="0" max="5" step="0.05" value="2.5" />
+            </div>
+
+            <div class="control-row">
+              <label for="sel-obs">Observation View</label>
+              <select id="sel-obs">
+                <option value="transverse">Transverse (⊥ B)</option>
+                <option value="longitudinal">Longitudinal (∥ B)</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <label class="inline-check">
+                <input type="checkbox" id="chk-polarizer" />
+                <span>Polarizer (<span id="val-pol">0°</span>)</span>
+              </label>
+              <input type="range" id="rng-polarizer" min="0" max="90" step="5" value="0" disabled />
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Screen Card -->
+        <div class="card digital-card">
+          <div class="card-header">
+            <h2>Digital Screen — Automated Spectra</h2>
+            <label class="inline-check small">
+              <input type="checkbox" id="chk-autopeaks" checked />
+              <span>Auto Peaks</span>
+            </label>
+          </div>
+
+          <div class="canvas-wrap live-canvas-wrap">
+            <canvas id="live-spectrum-canvas"></canvas>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-box">
+              <span>Magnetic Field</span>
+              <strong id="tele-b">0.600 T</strong>
+            </div>
+            <div class="tele-box">
+              <span>Lines Detected</span>
+              <strong id="tele-peaks">4</strong>
+            </div>
+            <div class="tele-box">
+              <span>Max Δν̃ / Δλ</span>
+              <strong id="tele-shift">0.373 cm⁻¹</strong>
+            </div>
+            <div class="tele-box">
+              <span>e/m Ratio</span>
+              <strong id="tele-em">1.76×10¹¹</strong>
+            </div>
+          </div>
+
+          <!-- Required Action Buttons: View, Add, Reset, Print -->
+          <div class="action-bar">
+            <button id="btn-view" class="btn btn-view" title="Open Single-Screen Multi-Result Digital Dashboard">
+              View
+            </button>
+            <button id="btn-add" class="btn btn-add" title="Add current reading to Multiple Results table">
+              + Add
+            </button>
+            <button id="btn-reset" class="btn btn-reset" title="Reset apparatus and clear readings">
+              Reset
+            </button>
+            <button id="btn-print" class="btn btn-print" title="Print Lab Observation Report">
+              Print
+            </button>
+          </div>
+        </div>
+
+        <!-- Multiple Results Table on Single Screen -->
+        <div class="card results-card">
+          <div class="card-header">
+            <h2>Captured Multiple Results (<span id="result-count">0</span>)</h2>
+            <span id="summary-em-badge" class="summary-badge">Mean e/m: —</span>
+          </div>
+          <div class="table-scroll">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Source</th>
+                  <th>I (A)</th>
+                  <th>B (T)</th>
+                  <th>Pol / View</th>
+                  <th>Peaks</th>
+                  <th>Max Δν̃</th>
+                  <th>e/m (×10¹¹)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody">
+                <tr class="empty-row">
+                  <td colspan="9">Click <strong>+ Add</strong> to capture readings at different currents or sources.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Full Digital Result Screen Modal ("View" Button — Single-Screen Multi-Result Analyzer) -->
+    <div id="digital-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+      <div class="modal-window">
+        <div class="modal-header">
+          <div>
+            <span class="lab-badge">DIGITAL RESULT SCREEN</span>
+            <h2>Multi-Result Automated Spectral Line Analysis</h2>
+          </div>
+          <div class="modal-toolbar">
+            <button id="modal-btn-add" class="btn btn-add">+ Add Current</button>
+            <button id="modal-btn-reset" class="btn btn-reset">Reset</button>
+            <button id="modal-btn-print" class="btn btn-print">Print</button>
+            <button id="modal-btn-close" class="btn btn-close">Close</button>
+          </div>
+        </div>
+
+        <div class="modal-body-grid">
+          <!-- Left column: Stacked Multi-Result Spectra + Table -->
+          <div class="modal-panel">
+            <h3>1. Single-Screen Multi-Result Spectra Comparison</h3>
+            <div class="canvas-wrap multi-canvas-wrap">
+              <canvas id="multi-spectra-canvas"></canvas>
+            </div>
+            <h3 class="mt-12">2. Recorded Observation Table</h3>
+            <div class="table-scroll modal-table-scroll">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Spectral Source</th>
+                    <th>I (A)</th>
+                    <th>B (T)</th>
+                    <th>Mode</th>
+                    <th>Peaks</th>
+                    <th>Max Δν̃ (cm⁻¹)</th>
+                    <th>Max Δλ (pm)</th>
+                    <th>e/m (C/kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="modal-results-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right column: Linear Regression + Quantum Energy Level Diagram -->
+          <div class="modal-panel">
+            <h3>3. Calibration Curve: Δν̃<sub>L</sub> vs. Magnetic Field (B)</h3>
+            <div class="canvas-wrap reg-canvas-wrap">
+              <canvas id="regression-canvas"></canvas>
+            </div>
+            <div id="analysis-stats" class="analysis-stats">
+              <div><span>Valid Readings:</span> <strong id="stat-count">0</strong></div>
+              <div><span>Fitted Slope (Δν̃<sub>L</sub>/B):</span> <strong id="stat-slope">—</strong></div>
+              <div><span>Experimental e/m:</span> <strong id="stat-em">—</strong></div>
+              <div><span>Bohr Magneton (μ<sub>B</sub>):</span> <strong id="stat-mub">—</strong></div>
+              <div><span>Standard e/m:</span> <strong>1.759 × 10¹¹ C/kg</strong></div>
+              <div><span>Percentage Error:</span> <strong id="stat-err">—</strong></div>
+            </div>
+
+            <h3 class="mt-12">4. Quantum Zeeman Sublevel Transitions (Active Source)</h3>
+            <div class="canvas-wrap energy-canvas-wrap">
+              <canvas id="energy-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Procedure / Quick Guide Modal -->
+    <div id="guide-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+      <div class="modal-window guide-window">
+        <div class="modal-header">
+          <h2>Experiment Procedure — Anomalous Zeeman Effect</h2>
+          <button id="guide-close" class="btn btn-close">Close</button>
+        </div>
+        <div class="guide-content">
+          <ol>
+            <li><strong>Inspect 3D Apparatus:</strong> Orbit around the Virtual Physics Lab room or use the camera buttons to inspect the Discharge Lamp, Electromagnet, Polarizer, Fabry-Pérot Etalon, CCD Sensor, and 3D Digital Monitor.</li>
+            <li><strong>Select Spectral Source:</strong> Choose Sodium D₁ (4 lines), Sodium D₂ (6 lines), Mercury Green (9 lines), or Cadmium Red (Normal triplet reference).</li>
+            <li><strong>Vary Magnetic Field (B):</strong> Slide the Electromagnet Current from <code>0.00 A</code> to <code>5.00 A</code> and watch the automated spectral lines split in real time.</li>
+            <li><strong>Analyze Polarization:</strong> Enable the Linear Polarizer and rotate between <code>0°</code> (π components) and <code>90°</code> (σ± components), or switch to Longitudinal view (∥ B).</li>
+            <li><strong>Record Multiple Results:</strong> Click <strong>+ Add</strong> at multiple currents (e.g., 1.0 A, 2.0 A, 3.0 A, 4.0 A, 5.0 A) to accumulate readings on a single screen.</li>
+            <li><strong>View &amp; Print:</strong> Click <strong>View</strong> to inspect the stacked multi-spectra comparison and Δν̃<sub>L</sub> vs. B linear regression for e/m and μ<sub>B</sub>, or click <strong>Print</strong> to print your observation sheet.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Print Report Layout (Only visible when printing) -->
+    <section id="print-report-sheet" class="print-only">
+      <div class="print-header">
+        <h1>Virtual Physics Lab — Observation &amp; Result Report</h1>
+        <p><strong>Experiment:</strong> Analysis of Anomalous Zeeman Effect using Automated Spectra Lines</p>
+        <p><strong>Date:</strong> <span id="print-date"></span></p>
+      </div>
+      <div class="print-summary-grid">
+        <div><strong>Total Readings:</strong> <span id="print-count">0</span></div>
+        <div><strong>Experimental e/m:</strong> <span id="print-em">—</span></div>
+        <div><strong>Bohr Magneton (μ<sub>B</sub>):</strong> <span id="print-mub">—</span></div>
+        <div><strong>% Error vs CODATA:</strong> <span id="print-err">—</span></div>
+      </div>
+      <h3>Captured Multi-Result Observation Table</h3>
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Spectral Line</th>
+            <th>g₂ / g₁</th>
+            <th>Current (A)</th>
+            <th>B (T)</th>
+            <th>Pol / View</th>
+            <th>Peaks</th>
+            <th>Max Δν̃ (cm⁻¹)</th>
+            <th>Max Δλ (pm)</th>
+            <th>e/m (C/kg)</th>
+          </tr>
+        </thead>
+        <tbody id="print-tbody"></tbody>
+      </table>
+      <div class="print-charts">
+        <div>
+          <h4>Stacked Automated Spectral Lines</h4>
+          <img id="print-img-multi" alt="Stacked Automated Spectra" />
+        </div>
+        <div>
+          <h4>Calibration Plot (Δν̃<sub>L</sub> vs. B)</h4>
+          <img id="print-img-reg" alt="Calibration Curve" />
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden no-print"></div>
+  </div>
+
+  <script src="./js/three.min.js"></script>
+  <script src="./js/OrbitControls.js"></script>
+  <script src="./js/physics.js"></script>
+  <script src="./js/lab3d.js"></script>
+  <script src="./js/digitalScreen.js"></script>
+  <script src="./js/main.js"></script>
 </body>
 </html>

@@ -2,38 +2,72 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "Into how many spectral components does the Sodium D₁ line (²P₁/₂ → ²S₁/₂) split in a transverse magnetic field?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "3 lines (normal triplet)",
+        "b": "4 lines (anomalous quartet)",
+        "c": "6 lines (anomalous sextet)",
+        "d": "9 lines (anomalous nonet)"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "3 lines occur in the Normal Zeeman effect (S = 0).",
+        "b": "Correct! With g₂ = 2/3 and g₁ = 2, Sodium D₁ splits into 4 components at ±2/3 (π) and ±4/3 (σ) Lorentz units.",
+        "c": "6 lines correspond to the Sodium D₂ transition (²P₃/₂ → ²S₁/₂).",
+        "d": "9 lines correspond to the Mercury Green 546.1 nm line (³S₁ → ³P₂)."
       },
-      "correctAnswer": "a",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "When viewing the Zeeman spectrum longitudinally (parallel to B), which components disappear?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "σ⁺ components",
+        "b": "σ⁻ components",
+        "c": "π components (ΔM_J = 0)",
+        "d": "All components disappear"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "σ⁺ circularly polarized light propagates along B.",
+        "b": "σ⁻ circularly polarized light propagates along B.",
+        "c": "Correct! A dipole oscillating parallel to B (π, ΔM_J = 0) does not radiate along its own axis.",
+        "d": "Circularly polarized σ⁺ and σ⁻ lines remain visible along B."
       },
       "correctAnswer": "c",
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In transverse observation, setting the linear polarizer to 90° (perpendicular to B) transmits which Zeeman lines?",
+      "answers": {
+        "a": "Only π components",
+        "b": "Only σ⁺ and σ⁻ components",
+        "c": "Neither π nor σ components",
+        "d": "Only the unshifted central line"
+      },
+      "explanations": {
+        "a": "π components are polarized parallel to B (0°).",
+        "b": "Correct! σ± components are linearly polarized perpendicular to B when observed transversely.",
+        "c": "Light polarized perpendicular to B passes through at 90°.",
+        "d": "In anomalous transitions like Na D₁ and D₂, there is no unshifted central line."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "From a plot of the Lorentz wavenumber shift Δν̃_L (in cm⁻¹) versus magnetic field B (in Tesla), how is e/m determined?",
+      "answers": {
+        "a": "e/m = 400 π c × slope",
+        "b": "e/m = slope / (4 π c)",
+        "c": "e/m = h c × slope",
+        "d": "e/m = B / slope"
+      },
+      "explanations": {
+        "a": "Correct! Since Δν̃_L (cm⁻¹) = eB / (400 π m_e c), the slope Δν̃_L / B gives e/m = 400 π c × slope.",
+        "b": "Watch the unit conversion between m⁻¹ and cm⁻¹ and the numerator/denominator placement of c.",
+        "c": "hc × slope gives the Bohr magneton μ_B (with the 100 cm/m factor), not e/m.",
+        "d": "Dividing B by slope does not yield e/m."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
     }
   ]
 }
