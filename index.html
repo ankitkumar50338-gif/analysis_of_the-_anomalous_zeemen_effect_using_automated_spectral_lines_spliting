@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis of Anomalous Zeeman Effect using Automated Spectra Lines — Virtual Labs</title>
+  <link rel="stylesheet" href="./portal/portal.css" />
+</head>
+<body>
+  <div class="vlab-shell">
+    <!-- Top Virtual Labs Header -->
+    <header class="vlab-header">
+      <button id="btn-sidebar-toggle" class="hamburger-btn" aria-label="Toggle Menu" title="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="vlab-logo-wrap">
+        <svg class="vlab-logo-svg" viewBox="0 0 250 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Virtual Labs — An MoE Govt of India Initiative">
+          <!-- Monitor + Flask + Gears emblem -->
+          <rect x="4" y="6" width="56" height="42" rx="4" fill="#ffffff" stroke="#1f5c8b" stroke-width="2.5"/>
+          <line x1="22" y1="48" x2="42" y2="48" stroke="#1f5c8b" stroke-width="2.5"/>
+          <line x1="32" y1="48" x2="32" y2="54" stroke="#1f5c8b" stroke-width="2.5"/>
+          <line x1="20" y1="54" x2="44" y2="54" stroke="#1f5c8b" stroke-width="2.5"/>
+          <!-- Green flask -->
+          <path d="M27 11 L37 11 L37 18 L48 39 C49 41 47.5 43 45 43 L19 43 C16.5 43 15 41 16 39 L27 18 Z" fill="#7dc242"/>
+          <circle cx="29" cy="34" r="4.5" fill="#ffffff"/>
+          <circle cx="37" cy="30" r="3" fill="#ffffff"/>
+          <!-- Text -->
+          <text x="68" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#2b8cbe">Virtual</text>
+          <text x="68" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#7dc242">Labs</text>
+          <text x="8" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" fill="#4b5563">An MoE Govt of India Initiative</text>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Bar -->
+    <div class="vlab-breadcrumb">
+      <a href="#aim" data-goto="aim">Physical Sciences</a>
+      <span class="chev">&gt;</span>
+      <a href="#theory" data-goto="theory">Virtual Physics Lab</a>
+      <span class="chev">&gt;</span>
+      <a href="#aim" data-goto="aim">Experiments</a>
+    </div>
+
+    <!-- Two-Column Body: Left Sidebar + Right Content -->
+    <div class="vlab-body">
+      <aside id="vlab-sidebar" class="vlab-sidebar">
+        <nav class="sidebar-nav" aria-label="Experiment Navigation">
+          <button class="nav-tab active" data-tab="aim">Aim</button>
+          <button class="nav-tab" data-tab="theory">Theory</button>
+          <button class="nav-tab" data-tab="pretest">Pretest</button>
+          <button class="nav-tab" data-tab="procedure">Procedure</button>
+          <button class="nav-tab" data-tab="simulation">Simulation</button>
+          <button class="nav-tab" data-tab="posttest">Posttest</button>
+          <button class="nav-tab" data-tab="references">References</button>
+          <button class="nav-tab" data-tab="feedback">Feedback</button>
+        </nav>
+      </aside>
+
+      <main class="vlab-content">
+        <div class="exp-title-row">
+          <h1>Analysis of Anomalous Zeeman Effect using Automated Spectra Lines</h1>
+        </div>
+
+        <!-- 1. AIM -->
+        <section id="panel-aim" class="tab-panel active">
+          <div class="doc-section">
+            <p>To analyze the Anomalous Zeeman Effect using automated spectral lines in a 3D Virtual Physics Lab and determine the specific charge of an electron (<em>e/m</em>) and the Bohr Magneton (<em>μ<sub>B</sub></em>).</p>
+            <h3>Objectives</h3>
+            <ol>
+              <li>To observe and analyze the <strong>Anomalous Zeeman Effect</strong> in atomic emission spectra (Sodium D₁, Sodium D₂, and Mercury Green lines) inside a 3D spectroscopy lab room.</li>
+              <li>To compare anomalous Zeeman splitting (S ≠ 0) against the normal Zeeman triplet (S = 0, Cadmium Red line).</li>
+              <li>To separate linearly polarized <strong>π</strong> (ΔM<sub>J</sub> = 0) and <strong>σ<sup>±</sup></strong> (ΔM<sub>J</sub> = ±1) components using a rotatable polarizer and transverse/longitudinal observation geometries.</li>
+              <li>To capture multiple automated spectral results in a single digital screen and compute <strong>e/m</strong> and <strong>μ<sub>B</sub></strong> via linear regression.</li>
+            </ol>
+            <div class="cta-row">
+              <button class="primary-btn" data-goto="theory">Next: Theory →</button>
+              <button class="secondary-btn" data-goto="simulation">Go to Simulation</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. THEORY -->
+        <section id="panel-theory" class="tab-panel">
+          <div class="doc-section">
+            <h2>Theory</h2>
+            <p>
+              When an atom emitting spectral radiation is placed in an external static magnetic field <strong>B</strong>, its degenerate energy levels split into multiple closely spaced sublevels. This phenomenon is known as the <strong>Zeeman Effect</strong>.
+            </p>
+
+            <h3>1. Normal vs. Anomalous Zeeman Effect</h3>
+            <ul>
+              <li><strong>Normal Zeeman Effect</strong> occurs in singlet systems (total spin <em>S = 0</em>, such as Cadmium 643.8 nm, <sup>1</sup>D<sub>2</sub> → <sup>1</sup>P<sub>1</sub>), where orbital angular momentum alone contributes (g<sub>J</sub> = 1). A spectral line splits into <strong>3 components</strong> when viewed transversely (⊥ B): one unshifted π line and two symmetrically shifted σ<sup>±</sup> lines.</li>
+              <li><strong>Anomalous Zeeman Effect</strong> occurs when electron spin is non-zero (<em>S ≠ 0</em>, such as Sodium D₁/D₂ and Mercury 546.1 nm). Because the spin magnetic moment has a gyromagnetic ratio twice that of orbital motion, different atomic levels split according to the <strong>Landé g-factor</strong>:</li>
+            </ul>
+            <div class="formula-box">
+              g<sub>J</sub> = 1 + [ J(J + 1) + S(S + 1) − L(L + 1) ] / [ 2J(J + 1) ]
+            </div>
+
+            <h3>2. Energy &amp; Wavenumber Shift</h3>
+            <p>Each magnetic sublevel M<sub>J</sub> ∈ {−J, …, +J} shifts in energy by ΔE = M<sub>J</sub> · g<sub>J</sub> · μ<sub>B</sub> · B, where μ<sub>B</sub> ≈ 9.274 × 10<sup>−24</sup> J/T is the Bohr Magneton. For an electric dipole transition (ΔM<sub>J</sub> = 0, ±1) between upper state (J₂, g₂, M₂) and lower state (J₁, g₁, M₁), the wavenumber shift is:</p>
+            <div class="formula-box">
+              Δν̃ = (M₂·g₂ − M₁·g₁) · Δν̃<sub>L</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Δν̃<sub>L</sub> = μ<sub>B</sub>·B / (100·h·c) = e·B / (400·π·m<sub>e</sub>·c) ≈ 0.4669 · B cm⁻¹
+            </div>
+            <p>The corresponding wavelength shift is Δλ = −λ₀² · Δν̃.</p>
+
+            <h3>3. Standard Atomic Transitions Studied</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Spectral Source</th>
+                  <th>λ₀ (nm)</th>
+                  <th>Transition</th>
+                  <th>g₂</th>
+                  <th>g₁</th>
+                  <th>Lines</th>
+                  <th>Lorentz Factors (M₂g₂ − M₁g₁)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sodium D₁</td>
+                  <td>589.59</td>
+                  <td>²P₁/₂ → ²S₁/₂</td>
+                  <td>2/3</td>
+                  <td>2</td>
+                  <td>4 (Quartet)</td>
+                  <td>±2/3 (π), ±4/3 (σ)</td>
+                </tr>
+                <tr>
+                  <td>Sodium D₂</td>
+                  <td>588.99</td>
+                  <td>²P₃/₂ → ²S₁/₂</td>
+                  <td>4/3</td>
+                  <td>2</td>
+                  <td>6 (Sextet)</td>
+                  <td>±1/3 (π), ±1, ±5/3 (σ)</td>
+                </tr>
+                <tr>
+                  <td>Mercury Green</td>
+                  <td>546.07</td>
+                  <td>³S₁ → ³P₂</td>
+                  <td>2</td>
+                  <td>3/2</td>
+                  <td>9 (Nonet)</td>
+                  <td>0, ±1/2 (π), ±1, ±3/2, ±2 (σ)</td>
+                </tr>
+                <tr>
+                  <td>Cadmium Red</td>
+                  <td>643.85</td>
+                  <td>¹D₂ → ¹P₁</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>3 (Normal)</td>
+                  <td>0 (π), ±1 (σ)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>4. Polarization Selection Rules</h3>
+            <ul>
+              <li><strong>Transverse Observation (⊥ B):</strong> π components (ΔM<sub>J</sub> = 0) are linearly polarized parallel to B (0°); σ<sup>±</sup> components (ΔM<sub>J</sub> = ±1) are linearly polarized perpendicular to B (90°).</li>
+              <li><strong>Longitudinal Observation (∥ B):</strong> π lines vanish completely because an electric dipole does not radiate along its axis; only circularly polarized σ⁺ and σ⁻ lines remain.</li>
+            </ul>
+
+            <div class="cta-row">
+              <button class="primary-btn" data-goto="pretest">Next: Pretest →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PRETEST -->
+        <section id="panel-pretest" class="tab-panel">
+          <div class="doc-section">
+            <h2>Pretest</h2>
+            <p>Answer the following questions to check your prerequisite understanding before performing the experiment.</p>
+            <div id="pretest-questions" style="margin-top: 14px;"></div>
+            <div class="cta-row">
+              <button id="pretest-submit" class="primary-btn">Submit Pretest</button>
+              <button id="pretest-reset" class="secondary-btn">Reset Quiz</button>
+              <button class="secondary-btn" data-goto="procedure">Next: Procedure →</button>
+            </div>
+            <div id="pretest-score" class="score-banner hidden"></div>
+          </div>
+        </section>
+
+        <!-- 4. PROCEDURE -->
+        <section id="panel-procedure" class="tab-panel">
+          <div class="doc-section">
+            <h2>Procedure</h2>
+            <ol>
+              <li><strong>Explore the 3D Virtual Lab Room:</strong> Open the <strong>Simulation</strong> tab. Drag to orbit around the lab room or click the camera preset buttons (<em>Lab Room</em>, <em>Electromagnet &amp; Lamp</em>, <em>Polarizer &amp; Etalon</em>, <em>3D Monitor</em>) to inspect each apparatus.</li>
+              <li><strong>Select the Spectral Discharge Lamp:</strong> Keep <strong>Lamp ON</strong> enabled and choose a spectral source from the dropdown (start with <strong>Sodium D₁ — 589.6 nm</strong>).</li>
+              <li><strong>Vary the Magnetic Field (B):</strong> Adjust the <strong>Electromagnet Current (I)</strong> slider between <code>0.00 A</code> and <code>5.00 A</code> (0.000 T to 1.200 T). Observe the 3D magnetic field lines, Teslameter panel, 3D monitor, and automated spectral lines splitting in real time.</li>
+              <li><strong>Verify Polarization &amp; Observation Geometry:</strong> Enable the <strong>Polarizer</strong> and rotate it between <code>0°</code> (π components) and <code>90°</code> (σ<sup>±</sup> components). Switch between <strong>Transverse (⊥ B)</strong> and <strong>Longitudinal (∥ B)</strong> to verify that π lines vanish along B.</li>
+              <li><strong>Capture Multiple Results in a Single Screen:</strong> With the polarizer unchecked (or in a fixed mode), take readings at multiple currents (e.g., 1.0 A, 2.0 A, 3.0 A, 4.0 A, 5.0 A) and across different sources by clicking <strong>+ Add</strong> after each adjustment.</li>
+              <li><strong>View, Analyze &amp; Print:</strong> Click <strong>View</strong> to open the full single-screen digital dashboard displaying stacked automated spectra, the observation table, the Δν̃<sub>L</sub> vs. B calibration curve (for e/m and μ<sub>B</sub>), and the quantum energy-level diagram. Click <strong>Print</strong> to print your observation sheet, or <strong>Reset</strong> to start fresh.</li>
+            </ol>
+            <div class="cta-row">
+              <button class="primary-btn" data-goto="simulation">Launch 3D Simulation →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SIMULATION -->
+        <section id="panel-simulation" class="tab-panel sim-panel">
+          <iframe
+            id="sim-iframe"
+            class="sim-frame"
+            src="./experiment/simulation/index.html"
+            title="3D Virtual Physics Lab — Anomalous Zeeman Effect Simulation">
+          </iframe>
+        </section>
+
+        <!-- 6. POSTTEST -->
+        <section id="panel-posttest" class="tab-panel">
+          <div class="doc-section">
+            <h2>Posttest</h2>
+            <p>Evaluate your understanding after completing the 3D Zeeman Effect simulation and multi-result analysis.</p>
+            <div id="posttest-questions" style="margin-top: 14px;"></div>
+            <div class="cta-row">
+              <button id="posttest-submit" class="primary-btn">Submit Posttest</button>
+              <button id="posttest-reset" class="secondary-btn">Reset Quiz</button>
+              <button class="secondary-btn" data-goto="references">Next: References →</button>
+            </div>
+            <div id="posttest-score" class="score-banner hidden"></div>
+          </div>
+        </section>
+
+        <!-- 7. REFERENCES -->
+        <section id="panel-references" class="tab-panel">
+          <div class="doc-section">
+            <h2>References</h2>
+            <ol>
+              <li>H. E. White, <em>Introduction to Atomic Spectra</em>, McGraw-Hill Book Company (1934).</li>
+              <li>C. J. Foot, <em>Atomic Physics</em>, Oxford University Press (2005).</li>
+              <li>Arthur Beiser, <em>Concepts of Modern Physics</em>, 6th Edition, McGraw-Hill (2002).</li>
+              <li>R. Eisberg and R. Resnick, <em>Quantum Physics of Atoms, Molecules, Solids, Nuclei, and Particles</em>, 2nd Edition, Wiley (1985).</li>
+              <li>NIST Atomic Spectra Database — National Institute of Standards and Technology: <a href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html" target="_blank" rel="noopener" style="color:#2b8cbe;">physics.nist.gov/PhysRefData/ASD</a></li>
+            </ol>
+            <div class="cta-row">
+              <button class="primary-btn" data-goto="feedback">Next: Feedback →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. FEEDBACK -->
+        <section id="panel-feedback" class="tab-panel">
+          <div class="doc-section">
+            <h2>Feedback</h2>
+            <p>Please share your feedback on this Virtual Physics Lab experiment.</p>
+            <form id="feedback-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fb-name">Student Name</label>
+                  <input type="text" id="fb-name" placeholder="Enter your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="fb-institute">Institute / Roll Number</label>
+                  <input type="text" id="fb-institute" placeholder="e.g., REC Banda / Roll No." />
+                </div>
+                <div class="form-field">
+                  <label for="fb-sim-quality">3D Lab &amp; Automated Spectra Clarity</label>
+                  <select id="fb-sim-quality">
+                    <option value="Excellent">Excellent</option>
+                    <option value="Very Good">Very Good</option>
+                    <option value="Good">Good</option>
+                    <option value="Needs Improvement">Needs Improvement</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fb-content-quality">Theory, Procedure &amp; Quizzes</label>
+                  <select id="fb-content-quality">
+                    <option value="Very Clear">Very Clear</option>
+                    <option value="Clear">Clear</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Unclear">Unclear</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <label>Overall Rating</label>
+                  <div class="star-row">
+                    <button type="button" class="star-btn" data-star="1">★</button>
+                    <button type="button" class="star-btn" data-star="2">★</button>
+                    <button type="button" class="star-btn" data-star="3">★</button>
+                    <button type="button" class="star-btn" data-star="4">★</button>
+                    <button type="button" class="star-btn" data-star="5">★</button>
+                  </div>
+                </div>
+                <div class="form-field full">
+                  <label for="fb-comments">Suggestions / Comments</label>
+                  <textarea id="fb-comments" rows="3" placeholder="Share any suggestions or observations..."></textarea>
+                </div>
+              </div>
+              <div class="cta-row">
+                <button type="submit" class="primary-btn">Submit Feedback</button>
+              </div>
+            </form>
+            <div id="feedback-status" class="score-banner hidden"></div>
+            <div id="feedback-list" class="feedback-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./portal/portal.js"></script>
+</body>
+</html>

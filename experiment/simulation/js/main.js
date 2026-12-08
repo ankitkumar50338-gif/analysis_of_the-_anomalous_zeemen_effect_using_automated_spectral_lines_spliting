@@ -464,6 +464,10 @@
   });
 
   // Initial render
+  const portalHomeBtn = document.getElementById('btn-portal-home');
+  if (portalHomeBtn && window.self === window.top) {
+    portalHomeBtn.classList.remove('hidden');
+  }
   renderResultsTables();
   updateSimulation();
 })();

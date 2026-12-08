@@ -1,0 +1,491 @@
+:root {
+  --vlab-orange: #f15a24;
+  --vlab-blue-title: #2b8cbe;
+  --vlab-blue-link: #1f5c8b;
+  --vlab-breadcrumb: #3b7ea1;
+  --vlab-text: #2d3748;
+  --vlab-muted: #64748b;
+  --vlab-border: #e2e8f0;
+  --vlab-bg: #ffffff;
+  --vlab-soft: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', 'Open Sans', Roboto, Arial, sans-serif;
+  background: var(--vlab-bg);
+  color: var(--vlab-text);
+}
+
+.vlab-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Top Header Bar with Orange Bottom Border */
+.vlab-header {
+  height: 68px;
+  background: #ffffff;
+  border-bottom: 4px solid var(--vlab-orange);
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.hamburger-btn {
+  width: 62px;
+  background: #ffffff;
+  border: none;
+  border-right: 1px solid #eceff3;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s ease;
+}
+
+.hamburger-btn:hover {
+  background: #f8fafc;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #6b7280;
+  border-radius: 1px;
+}
+
+.vlab-logo-wrap {
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 10px;
+}
+
+.vlab-logo-svg {
+  height: 54px;
+  width: auto;
+  display: block;
+}
+
+/* Breadcrumb Bar */
+.vlab-breadcrumb {
+  padding: 16px 24px 10px;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--vlab-breadcrumb);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vlab-breadcrumb a {
+  color: var(--vlab-breadcrumb);
+  text-decoration: none;
+}
+
+.vlab-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.vlab-breadcrumb .chev {
+  color: #7c8b99;
+  font-size: 16px;
+}
+
+/* Body Layout: Left Sidebar + Right Content */
+.vlab-body {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.vlab-sidebar {
+  width: 185px;
+  flex-shrink: 0;
+  border-right: 1px solid #e6ebf1;
+  padding: 10px 0 24px 0;
+  background: #ffffff;
+  transition: width 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+}
+
+.vlab-sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  border-right: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 10px 26px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--vlab-blue-link);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.nav-tab:hover {
+  background: #f4f8fb;
+  color: var(--vlab-orange);
+}
+
+.nav-tab.active {
+  color: var(--vlab-orange);
+  font-weight: 700;
+}
+
+/* Main Content Area */
+.vlab-content {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 36px 36px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-title-row {
+  text-align: center;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 22px;
+}
+
+.exp-title-row h1 {
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--vlab-blue-title);
+  letter-spacing: 0.01em;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel.sim-panel.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Clean Light-Mode Content Formatting */
+.doc-section {
+  max-width: 960px;
+  line-height: 1.72;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+.doc-section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 12px;
+}
+
+.doc-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vlab-blue-link);
+  margin: 20px 0 8px;
+}
+
+.doc-section p {
+  margin-bottom: 10px;
+}
+
+.doc-section ul, .doc-section ol {
+  padding-left: 24px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formula-box {
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-left: 4px solid var(--vlab-blue-title);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-size: 16px;
+  color: #0f172a;
+  text-align: center;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid #cbd5e1;
+  padding: 9px 12px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f1f5f9;
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+.data-table tr:nth-child(even) td {
+  background: #fafcff;
+}
+
+.cta-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  background: var(--vlab-blue-title);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: #23749e;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  color: var(--vlab-blue-link);
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  border-color: var(--vlab-blue-title);
+  background: #f8fafc;
+}
+
+/* Simulation Frame */
+.sim-frame {
+  width: 100%;
+  height: 76vh;
+  min-height: 600px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #070b14;
+  display: block;
+}
+
+/* Quizzes (Pretest & Posttest) */
+.quiz-question {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.quiz-question h4 {
+  font-size: 15px;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+.quiz-option:hover {
+  border-color: var(--vlab-blue-title);
+}
+
+.quiz-option input {
+  accent-color: var(--vlab-blue-title);
+}
+
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.quiz-feedback.correct {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.quiz-feedback.wrong {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.score-banner {
+  margin-top: 14px;
+  padding: 11px 15px;
+  border-radius: 6px;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0c4a6e;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Feedback Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--vlab-blue-title);
+}
+
+.star-row {
+  display: flex;
+  gap: 8px;
+}
+
+.star-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #94a3b8;
+  font-size: 20px;
+  padding: 3px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.star-btn.active {
+  color: #f59e0b;
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.feedback-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+.feedback-item strong {
+  color: var(--vlab-blue-link);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  .vlab-content {
+    padding: 8px 16px 24px;
+  }
+  .exp-title-row h1 {
+    font-size: 19px;
+  }
+  .vlab-breadcrumb {
+    font-size: 14px;
+    padding: 12px 16px 6px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
